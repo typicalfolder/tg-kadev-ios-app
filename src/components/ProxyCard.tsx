@@ -47,14 +47,11 @@ export const ProxyCard: React.FC<ProxyCardProps> = ({
     const tgUrl = (() => {
         if (!proxy?.url) return '';
         if (proxy.url.startsWith('tg://')) return proxy.url;
-        if (proxy.url.startsWith('https://t.me')) {
-            return proxy.url.replace('https://t.me?', 'tg://proxy?');
-        }
         try {
             const url = new URL(proxy.url);
             return `tg://proxy?${url.searchParams.toString()}`;
         } catch {
-            return proxy.url;
+            return proxy.url.replace(/^https?:\/\/t\.me\/proxy\?/, 'tg://proxy?');
         }
     })();
 
