@@ -74,18 +74,12 @@ export const ProxyCard: React.FC<ProxyCardProps> = ({
     const handleOpenTelegram = async () => {
         if (!tgUrl) return;
         try {
-            const supported = await Linking.canOpenURL(tgUrl);
-            if (supported) {
-                await Linking.openURL(tgUrl);
-            } else {
-                // Фоллбэк на веб-ссылку https://t.me?... если клиент не зарегистрирован
-                const fallbackUrl = tgUrl.replace('tg://proxy?', 'https://t.me?');
-                await Linking.openURL(fallbackUrl);
-            }
+            await Linking.openURL(tgUrl);
         } catch {
             Alert.alert('Ошибка', 'Не удалось открыть Telegram. Проверьте, установлено ли приложение.');
         }
     };
+
 
     const handleRateClick = async (delta: number) => {
         if (isRatingLoading) return;
